@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Class 7 Science: Heat Challenge</title>
+    <style>
+        body { font-family: 'Arial Rounded MT Bold', sans-serif; text-align: center; background-color: #fff5e6; padding: 20px; }
+        .thermometer-box { background: white; border: 3px solid #ff4500; padding: 20px; border-radius: 20px; margin: 20px auto; max-width: 600px; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); }
+        .temp-display { font-size: 2.5rem; color: #d32f2f; font-weight: bold; margin: 10px 0; }
+        
+        .game-area { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+        .drop-zone { width: 200px; height: 180px; border: 3px dashed #8b4513; border-radius: 15px; background: #fff; padding: 10px; position: relative; transition: 0.3s; }
+        .drop-zone h3 { font-size: 1rem; color: #5d4037; }
+        
+        .item-bank { margin-top: 40px; padding: 20px; background: #ffe0b2; border-radius: 15px; }
+        .draggable { display: inline-block; padding: 10px 15px; margin: 10px; background: #ff9800; color: white; border-radius: 10px; cursor: grab; font-weight: bold; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); }
+        
+        .kink-note { font-size: 0.9rem; color: #1565c0; font-style: italic; margin-top: 10px; }
+        .success { background-color: #c8e6c9 !important; border-color: #2e7d32 !important; }
+    </style>
+</head>
+<body>
+
+    <h1>🔥 The Heat & Temperature Challenge</h1>
+    
+    <!-- Part 1: Thermometer Reading -->
+    <div class="thermometer-box">
+        <h2>🌡️ Clinical Thermometer</h2>
+        <p>Normal human body temperature is:</p>
+        <div class="temp-display" id="tempText">? °C</div>
+        <button onclick="checkTemp(37)">37 °C</button>
+        <button onclick="checkTemp(42)">42 °C</button>
+        <button onclick="checkTemp(98)">98.6 °F</button>
+        <p class="kink-note">Did you know? The "kink" prevents mercury from falling back!</p>
+    </div>
+
+    <!-- Part 2: Heat Transfer Sorting -->
+    <h2>Where is the Heat going?</h2>
+    <p>Drag the scenario to the correct method of heat transfer!</p>
+    
+    <div class="game-area">
+        <div id="conduction" class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <h3>🤝 Conduction</h3>
+            <p>(Solid to Solid)</p>
+        </div>
+        <div id="convection" class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <h3>🌊 Convection</h3>
+            <p>(Liquids & Gases)</p>
+        </div>
+        <div id="radiation" class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <h3>☀️ Radiation</h3>
+            <p>(Empty Space)</p>
+        </div>
+    </div>
+
+    <div class="item-bank">
+        <div id="h1" class="draggable" draggable="true" ondragstart="drag(event)" data-answer="conduction">A metal spoon in hot tea</div>
+        <div id="h2" class="draggable" draggable="true" ondragstart="drag(event)" data-answer="convection">Boiling water in a pot</div>
+        <div id="h3" class="draggable" draggable="true" ondragstart="drag(event)" data-answer="radiation">Feeling warmth from a bonfire</div>
+        <div id="h4" class="draggable" draggable="true" ondragstart="drag(event)" data-answer="convection">Sea Breeze & Land Breeze</div>
+        <div id="h5" class="draggable" draggable="true" ondragstart="drag(event)" data-answer="radiation">Sunlight reaching the Earth</div>
+        <div id="h6" class="draggable" draggable="true" ondragstart="drag(event)" data-answer="conduction">Ironing clothes</div>
+    </div>
+
+    <script>
+        function checkTemp(val) {
+            if(val === 37 || val === 98.6) {
+                document.getElementById('tempText').innerHTML = val + (val === 37 ? " °C" : " °F") + " ✅";
+                document.getElementById('tempText').style.color = "green";
+            } else {
+                alert("Incorrect! That's the maximum range, not normal body temp.");
+            }
+        }
+
+        function allowDrop(ev) { ev.preventDefault(); }
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            var element = document.getElementById(data);
+            var dropZone = ev.target.closest('.drop-zone');
+
+            if (element.getAttribute('data-answer') === dropZone.id) {
+                dropZone.appendChild(element);
+                element.style.background = "#4caf50";
+                dropZone.classList.add('success');
+            } else {
+                alert("Try again! Remember: Conduction needs touch, Convection needs flow!");
+            }
+        }
+    </script>
+</body>
+</html>
